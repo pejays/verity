@@ -4,6 +4,47 @@ import { addDoc, collection, doc, getDoc, serverTimestamp, Timestamp } from 'htt
 
 const $ = s => document.querySelector(s);
 
+// ==========================================
+// 1. AUTH & LOGOUT LOGIC (Safely wrapped)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const signOutBtn = document.getElementById('sign-out');
+  const signOutMobileBtn = document.getElementById('sign-out-mobile');
+  const confirmLogoutBtn = document.getElementById('btn-confirm-logout');
+
+  // Attach logout modal triggers
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', (e) => {
+      e.preventDefault(); // STOP any default behavior
+      const modal = new bootstrap.Modal(document.getElementById('logoutModal'));
+      modal.show();
+    });
+  }
+  
+  if (signOutMobileBtn) {
+    signOutMobileBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('logoutModal'));
+      modal.show();
+    });
+  }
+
+  // Handle actual logout
+  if (confirmLogoutBtn) {
+    confirmLogoutBtn.addEventListener('click', () => {
+      signOut(auth);
+    });
+  }
+});
+
+onAuthStateChanged(auth, async u => {
+  if (!u) return location.replace('index.html');
+  const userSnap = await getDoc(doc(db, 'users', u.uid));
+  if (userSnap.data()?.role !== 'admin') {
+    location.replace('dashboard-student.html');
+  }
+});
+
 let map, marker, circle;
 
 // --- Map Logic ---
@@ -111,9 +152,16 @@ $('#event-form').onsubmit = async e => {
   }
 };
 
-// --- Auth & Init ---
-$('#sign-out').onclick = () => signOut(auth);
-if($('#sign-out-mobile')) $('#sign-out-mobile').onclick = () => signOut(auth);
+// Auth buttons - Show Modal instead of direct logout
+$('#sign-out').onclick = () => new bootstrap.Modal('#logoutModal').show();
+if($('#sign-out-mobile')) {
+  $('#sign-out-mobile').onclick = () => new bootstrap.Modal('#logoutModal').show();
+}
+
+// Handle actual logout from the modal
+$('#btn-confirm-logout').onclick = () => {
+  signOut(auth);
+};
 
 map = L.map('event-map').setView([7.1907, 125.4553], 12); // Default to Davao region
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

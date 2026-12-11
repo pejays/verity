@@ -21,12 +21,12 @@
   <!-- Desktop Sidebar -->
   <aside class="sidebar d-none d-md-flex">
     <div class="sidebar-header">
-      <i class="bi bi-shield-check"></i> Verity Student
+      <i class="bi bi-shield-check"></i> Verity User
     </div>
     <div class="sidebar-nav">
       <div class="nav-section-title">Menu</div>
       <a href="dashboard-student.html" class="nav-item active">
-        <i class="bi bi-calendar-check"></i> Available attendance
+        <i class="bi bi-calendar-check"></i> My attendance
       </a>
       <!-- Removed Face Enrollment Link -->
     </div>
@@ -46,7 +46,7 @@
     <div class="offcanvas-body p-3 d-flex flex-column">
       <div class="nav-section-title">Menu</div>
       <a href="dashboard-student.html" class="nav-item active mb-1">
-        <i class="bi bi-calendar-check"></i> Available attendance
+        <i class="bi bi-calendar-check"></i> My attendance
       </a>
       <!-- Removed Face Enrollment Link -->
       <div class="mt-auto pt-3 border-top">
@@ -79,8 +79,6 @@
         </button>
       </div>
 
-      <!-- Alert Message -->
-      <div id="student-message" class="alert d-none" role="alert"></div>
 
       <!-- Active Event Card -->
       <div id="active-event-container" class="row g-4 d-none mb-5">
@@ -174,6 +172,37 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed top-0 end-0 p-4" style="z-index: 1055;">
+    <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="toast-message">
+          <i class="bi bi-check-circle me-2"></i> Success
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Logout Confirmation Modal -->
+  <div class="modal fade" id="logoutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <i class="bi bi-box-arrow-right text-danger" style="font-size: 32px;"></i>
+          </div>
+          <h5 class="mb-2">Ready to leave?</h5>
+          <p class="text-muted small mb-4">Are you sure you want to log out of Verity?</p>
+          <div class="d-flex gap-2 justify-content-center">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-dark" id="btn-confirm-logout">Log out</button>
+          </div>
         </div>
       </div>
     </div>

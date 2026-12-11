@@ -324,9 +324,16 @@ $('#btn-confirm-delete').addEventListener('click', async () => {
   }
 });
 
-// --- Auth & Init ---
-$('#sign-out').onclick = () => signOut(auth);
-if($('#sign-out-mobile')) $('#sign-out-mobile').onclick = () => signOut(auth);
+// Auth buttons - Show Modal instead of direct logout
+$('#sign-out').onclick = () => new bootstrap.Modal('#logoutModal').show();
+if($('#sign-out-mobile')) {
+  $('#sign-out-mobile').onclick = () => new bootstrap.Modal('#logoutModal').show();
+}
+
+// Handle actual logout from the modal
+$('#btn-confirm-logout').onclick = () => {
+  signOut(auth);
+};
 
 onAuthStateChanged(auth, async u => {
   if (!u) return location.replace('index.html');
@@ -370,7 +377,7 @@ $('#export-pdf').addEventListener('click', () => {
   doc.text(`Date: ${eventMeta}`, 14, 38);
 
   // Table Data
-  const tableColumn = ["Name", "Section", "Year", "Check-in", "Distance"];
+  const tableColumn = ["Name", "Group/Dept", "Role/Year", "Check-in", "Distance"];
   const tableRows = currentEventLogs.map(log => [
     log.studentName || log.studentEmail,
     log.studentSection || "N/A",
@@ -404,8 +411,8 @@ $('#export-excel').addEventListener('click', () => {
   // Prepare data for Excel
   const data = currentEventLogs.map(log => ({
     "Name": log.studentName || log.studentEmail,
-    "Section": log.studentSection || "N/A",
-    "Year": log.studentYear || "N/A",
+    "Group/Dept": log.studentSection || "N/A",
+    "Role/Year": log.studentYear || "N/A",
     "Check-in Time": fmt(log.createdAt),
     "Distance (m)": log.distanceMeters ?? '—'
   }));

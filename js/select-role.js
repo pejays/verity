@@ -10,20 +10,12 @@ onAuthStateChanged(auth, (user) => {
   }
 });
 
-// --- Student Registration ---
-$('#btn-student').addEventListener('click', async () => {
+// --- User Registration ---
+$('#btn-user').addEventListener('click', async () => {
   const user = auth.currentUser;
   if (!user) return;
 
-  const section = $('#reg-section').value.trim();
-  const year = $('#reg-year').value.trim();
-
-  if (!section || !year) {
-    $('#role-message').textContent = "Please enter your Section and Year before continuing.";
-    return;
-  }
-
-  const btn = $('#btn-student');
+  const btn = $('#btn-user');
   btn.disabled = true;
   btn.textContent = "Saving...";
 
@@ -31,10 +23,8 @@ $('#btn-student').addEventListener('click', async () => {
     await setDoc(doc(db, 'users', user.uid), {
       email: user.email,
       displayName: user.displayName,
-      role: 'student',
+      role: 'student', // Keeping 'student' in DB so existing code doesn't break
       faceEnrolled: false,
-      section: section,
-      year: year,
       createdAt: serverTimestamp()
     });
     window.location.replace('register-face.html');
@@ -42,7 +32,7 @@ $('#btn-student').addEventListener('click', async () => {
     console.error(error);
     $('#role-message').textContent = error.message;
     btn.disabled = false;
-    btn.textContent = "Continue as Student";
+    btn.textContent = "Continue as User";
   }
 });
 

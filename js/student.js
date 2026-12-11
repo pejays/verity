@@ -98,7 +98,37 @@ function headPosition(landmarks) {
 }
 
 // ==========================================
-// 3. Data Fetching
+// 3. Logout Logic (Placed First & Wrapped)
+// ==========================================
+// We wait 100ms to ensure Bootstrap global is fully loaded before attaching events
+setTimeout(() => {
+  const signOutBtn = document.getElementById('sign-out');
+  const signOutMobileBtn = document.getElementById('sign-out-mobile');
+  const confirmLogoutBtn = document.getElementById('btn-confirm-logout');
+
+  if (signOutBtn) {
+    signOutBtn.onclick = (e) => {
+      e.preventDefault();
+      new bootstrap.Modal(document.getElementById('logoutModal')).show();
+    };
+  }
+  
+  if (signOutMobileBtn) {
+    signOutMobileBtn.onclick = (e) => {
+      e.preventDefault();
+      new bootstrap.Modal(document.getElementById('logoutModal')).show();
+    };
+  }
+
+  if (confirmLogoutBtn) {
+    confirmLogoutBtn.onclick = () => {
+      signOut(auth);
+    };
+  }
+}, 100);
+
+// ==========================================
+// 4. Data Fetching
 // ==========================================
 async function loadHistory() {
   const tbody = document.getElementById('history-list');
@@ -153,7 +183,7 @@ async function loadHistory() {
 }
 
 // ==========================================
-// 4. Face Verification Logic
+// 5. Face Verification Logic
 // ==========================================
 async function detect() {
   return faceapi
@@ -248,13 +278,8 @@ async function verifyFace() {
 }
 
 // ==========================================
-// 5. Event Listeners
+// 6. Event Listeners
 // ==========================================
-
-document.querySelector("#sign-out").addEventListener("click", () => signOut(auth));
-if (document.querySelector("#sign-out-mobile")) {
-  document.querySelector("#sign-out-mobile").addEventListener("click", () => signOut(auth));
-}
 
 document.querySelector("#verify-modal").addEventListener("hidden.bs.modal", () => {
   stopCamera();
@@ -283,8 +308,8 @@ document.getElementById('btn-final-submit').addEventListener('click', async (e) 
       userId: currentUser.uid,
       studentName: currentUser.displayName || "",
       studentEmail: currentUser.email || "",
-      studentSection: profile.section || "N/A",
-      studentYear: profile.year || "N/A",
+      studentSection: "N/A", 
+      studentYear: "N/A",
       status: "success",
       distanceMeters: Math.round(currentEvent.distance),
       createdAt: serverTimestamp(),
@@ -410,7 +435,7 @@ document.querySelector("#scanner-modal").addEventListener("hidden.bs.modal", asy
 });
 
 // ==========================================
-// 6. Initialization
+// 7. Initialization
 // ==========================================
 onAuthStateChanged(auth, async (user) => {
   if (!user) return window.location.replace("index.html");

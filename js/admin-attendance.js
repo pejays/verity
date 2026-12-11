@@ -15,7 +15,6 @@ import {
 
 const $ = (s) => document.querySelector(s);
 
-// Cleaner date format
 const fmt = (x) =>
   x?.toDate
     ? x.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
@@ -27,11 +26,36 @@ function esc(v = "—") {
   return e.innerHTML;
 }
 
-// Handle Sign Out (Desktop & Mobile)
-$("#sign-out").onclick = () => signOut(auth);
-if ($("#sign-out-mobile")) {
-  $("#sign-out-mobile").onclick = () => signOut(auth);
-}
+// ==========================================
+// 1. AUTH & LOGOUT LOGIC (Safely wrapped)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const signOutBtn = document.getElementById('sign-out');
+  const signOutMobileBtn = document.getElementById('sign-out-mobile');
+  const confirmLogoutBtn = document.getElementById('btn-confirm-logout');
+
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('logoutModal'));
+      modal.show();
+    });
+  }
+  
+  if (signOutMobileBtn) {
+    signOutMobileBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('logoutModal'));
+      modal.show();
+    });
+  }
+
+  if (confirmLogoutBtn) {
+    confirmLogoutBtn.addEventListener('click', () => {
+      signOut(auth);
+    });
+  }
+});
 
 onAuthStateChanged(auth, async (u) => {
   if (!u) return location.replace("index.html");
@@ -41,7 +65,6 @@ onAuthStateChanged(auth, async (u) => {
 
   if (role !== "admin") return location.replace("dashboard-student.html");
 
-  // Fetch logs
   const s = await getDocs(
     query(
       collection(db, "attendanceLogs"),
@@ -50,7 +73,6 @@ onAuthStateChanged(auth, async (u) => {
     ),
   );
 
-  // Render
   $("#records").innerHTML =
     s.docs
       .map((d) => {

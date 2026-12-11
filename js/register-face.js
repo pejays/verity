@@ -122,3 +122,14 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 window.addEventListener('pagehide', () => { if (!complete) stopCamera(); });
+
+// Auth buttons - Show Modal instead of direct logout
+$('#sign-out').onclick = () => new bootstrap.Modal('#logoutModal').show();
+if($('#sign-out-mobile')) {
+  $('#sign-out-mobile').onclick = () => new bootstrap.Modal('#logoutModal').show();
+}
+
+// Handle actual logout from the modal
+$('#btn-confirm-logout').onclick = () => {
+  signOut(auth);
+};

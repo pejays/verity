@@ -18,19 +18,22 @@ onAuthStateChanged(auth, async (user) => {
 
 signInBtn.addEventListener('click', async () => {
   try {
-    // Show loading state
+    // 1. CALL THE POPUP FIRST! Do not touch the DOM before this line.
+    const result = await signInWithPopup(auth, googleProvider);
+
+    // 2. NOW we can safely update the UI (since the popup already opened)
     btnLabel.textContent = 'Signing in...';
     spinner.classList.remove('d-none');
     signInBtn.disabled = true;
     authMsg.textContent = '';
 
-    const result = await signInWithPopup(auth, googleProvider);
+    // 3. Route the user
     await routeUser(result.user);
 
   } catch (error) {
     console.error(error);
     authMsg.textContent = error.message;
-    // Reset button
+    // Reset button on error
     btnLabel.textContent = 'Continue with Google';
     spinner.classList.add('d-none');
     signInBtn.disabled = false;
