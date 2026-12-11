@@ -78,3 +78,71 @@
   border-top: 1px solid var(--border-color);
   padding: 16px 24px;
 }
+
+/* --- Mobile Optimizations --- */
+@media (max-width: 768px) {
+  /* Make the "Scan QR" button full width on mobile */
+  .d-flex.justify-content-between.align-items-end.mb-4 {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  
+  #btn-open-scanner {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Convert the Table to a List on Mobile */
+  .table-responsive {
+    border: none;
+  }
+  
+  .table, .table thead, .table tbody, .table th, .table td, .table tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Hide the table headers on mobile */
+  .table thead {
+    display: none;
+  }
+
+  /* Style the rows as cards */
+  .table tr {
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+  }
+
+  /* Style the cells */
+  .table td {
+    border: none;
+    padding: 4px 0 !important;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Add labels to the cells using CSS */
+  .table td:nth-child(1)::before { content: "Event:"; font-weight: 600; color: var(--text-muted); }
+  .table td:nth-child(2)::before { content: "Date:"; font-weight: 600; color: var(--text-muted); }
+  .table td:nth-child(3)::before { content: "Distance:"; font-weight: 600; color: var(--text-muted); }
+  .table td:nth-child(4)::before { content: "Status:"; font-weight: 600; color: var(--text-muted); }
+  
+  /* Make the Event Name bolder */
+  .table td:nth-child(1) {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding-top: 0 !important;
+  }
+  .table td:nth-child(1)::before {
+    display: none; /* Hide the "Event:" label for the title */
+  }
+}
