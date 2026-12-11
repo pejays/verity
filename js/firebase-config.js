@@ -1,17 +1,16 @@
 // js/firebase-config.js
-// Replace the placeholder values with your Firebase project's web config.
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "REPLACE_ME",
-  authDomain: "REPLACE_ME.firebaseapp.com",
-  projectId: "REPLACE_ME",
-  storageBucket: "REPLACE_ME.appspot.com",
-  messagingSenderId: "REPLACE_ME",
-  appId: "REPLACE_ME"
+  apiKey: "AIzaSyCKlW4wUTcvaV5gsIDbM_ooPIt3E2XEI2E",
+  authDomain: "verity-attendance.firebaseapp.com",
+  projectId: "verity-attendance",
+  storageBucket: "verity-attendance.firebasestorage.app",
+  messagingSenderId: "843039961527",
+  appId: "1:843039961527:web:8bb9109d42e5fa29b73832"
 };
 
 export const app = initializeApp(firebaseConfig);
