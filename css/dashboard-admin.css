@@ -1,0 +1,83 @@
+.btn-primary-dark {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary-dark:hover {
+  background: var(--primary-hover);
+  color: white;
+}
+
+/* Map & Search Styles */
+#event-map {
+  border: 1px solid var(--border-color);
+  z-index: 1;
+}
+
+/* Search Suggestions Dropdown */
+.search-wrapper {
+  position: relative;
+  flex-grow: 1;
+  max-width: 400px;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-top: 4px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 2000; /* Higher than the map */
+  display: none; /* Hidden by default */
+}
+
+.search-suggestions.active {
+  display: block;
+}
+
+.suggestion-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-main);
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.2s;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: var(--hover-bg);
+}
+
+.suggestion-title {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.suggestion-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.search-spinner {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none; /* Let clicks pass through to the input */
+}

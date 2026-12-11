@@ -1,0 +1,148 @@
+/* index.css */
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #fff;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+.split-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left side: Branding/Hero */
+.hero-side {
+  flex: 1;
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle grid pattern background */
+.hero-side::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.brand-logo {
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: #9ca3af;
+  line-height: 1.6;
+  max-width: 480px;
+  z-index: 1;
+}
+
+/* Right side: Login Form */
+.login-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eaecf0;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.login-card p {
+  color: #667085;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d0d5dd;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-google:hover {
+  background: #f9fafb;
+  border-color: #98a2b3;
+}
+
+.btn-google img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+  .split-layout {
+    flex-direction: column;
+  }
+  .hero-side {
+    padding: 40px 24px;
+    flex: none;
+  }
+  .hero-title {
+    font-size: 32px;
+  }
+  .login-side {
+    padding: 40px 24px;
+    align-items: flex-start;
+  }
+  .login-card {
+    padding: 32px 24px;
+  }
+}

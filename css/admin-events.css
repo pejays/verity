@@ -1,0 +1,231 @@
+/* admin-events.css */
+
+/* Split Layout inside Content */
+.split-layout {
+  display: flex;
+  gap: 24px;
+  height: calc(100vh - 200px);
+}
+
+.list-panel {
+  flex: 0 0 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.details-panel {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --- Event List (Left Panel) --- */
+.event-card-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.event-card-wrapper:hover {
+  background: var(--hover-bg);
+}
+
+.event-card-wrapper.active {
+  background: var(--hover-bg);
+  border-color: var(--border-color);
+}
+
+.event-card-wrapper .form-check-input {
+  margin-top: 2px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.event-card-wrapper .event-card-content {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Typography Hierarchy */
+.event-title-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.event-meta-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Badges */
+.badge-active, .badge-past {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.badge-active {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.badge-past {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+/* --- Table in Right Panel --- */
+.panel-body {
+  flex: 1;
+  overflow-x: auto; /* Allow horizontal scrolling if needed */
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px; /* Force the table to be wide enough so columns don't squash */
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  background: #f9fafb;
+  white-space: nowrap; /* Prevent headers from wrapping */
+}
+
+.table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  white-space: nowrap; /* Prevent data from wrapping (like dates) */
+}
+
+/* --- Empty State --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  padding: 40px;
+  text-align: center;
+}
+
+.empty-state i {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #d0d5dd;
+}
+
+/* QR Code Button */
+.btn-qr, .btn-edit {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-qr:hover, .btn-edit:hover {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* --- RESPONSIVE TABLET & MOBILE (iPad, etc) --- */
+@media (max-width: 1024px) {
+  /* Stack the layout vertically instead of side-by-side */
+  .split-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Make the list panel take full width */
+  .list-panel {
+    flex: none;
+    width: 100%;
+    max-height: 400px; /* Prevents the list from taking the whole screen */
+  }
+
+  /* Make the details panel take full width and give it a min-height */
+  .details-panel {
+    width: 100%;
+    min-height: 500px;
+  }
+
+  /* Adjust the header layout for smaller screens */
+  .d-flex.justify-content-between.align-items-end {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+
+  /* Make the search bar and buttons full width on mobile */
+  .d-flex.gap-2.align-items-center {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .d-flex.gap-2.align-items-center > div {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .d-flex.gap-2.align-items-center > button, 
+  .d-flex.gap-2.align-items-center > a {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Fix the panel header search bar inside the details view */
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  
+  .panel-header > div:last-child {
+    width: 100% !important;
+  }
+}
+
+/* Panel header padding fix */
+.panel-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}

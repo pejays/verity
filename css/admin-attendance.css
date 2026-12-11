@@ -1,0 +1,56 @@
+/* admin-attendance.css */
+
+/* Table Container */
+.table-container {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+  overflow: hidden;
+}
+
+/* Apple/SaaS Table Style */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.table th {
+  padding: 14px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  background: #f9fafb;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: #fcfcfd;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badge for Table Status (Optional, if you add statuses later) */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #ecfdf3;
+  color: #027a48;
+}

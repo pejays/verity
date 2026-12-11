@@ -1,0 +1,43 @@
+/* scan-qr.css */
+
+.scanner-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid var(--border-color);
+  background: #111;
+  min-height: 300px;
+}
+
+/* Target the video element the library creates */
+#qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: scaleX(-1); /* Mirror effect */
+}
+
+/* Hide the default border the library adds */
+#qr-reader__scan_region {
+  border: none !important;
+}
+
+/* Scanning Laser */
+.scanner-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 50, 50, 0.8);
+  box-shadow: 0 0 10px rgba(255, 50, 50, 0.8);
+  animation: scan 2s infinite linear;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
